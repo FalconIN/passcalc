@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Flash cards for NCEA Level 2 Algebra and Calculus revision." />
+    <meta name="author" content="Kenan" />
+    <title>Flash Cards · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="#algebra">Algebra · AS91261</a>
+        <a href="#calculus">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>Flash Cards</h1>
+      <p class="hint">Click a card to reveal the answer.</p>
+
+      <!-- calculus cards -->
+      <div class="content-card" id="calculus">
+        <h2>Calculus · AS91262</h2>
+
+        <details class="flashcard">
+          <summary>What is the derivative of xⁿ?</summary>
+          <p>nxⁿ⁻¹</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What does dy/dx represent?</summary>
+          <p>The gradient (rate of change) of the curve at a point</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What is the antiderivative of xⁿ?</summary>
+          <p>xⁿ⁺¹ / (n+1) + c</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What is a turning point?</summary>
+          <p>A point on the curve where the gradient equals zero</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>How do you find the equation of a tangent?</summary>
+          <p>Find the gradient using the derivative, then use y − y₁ = m(x − x₁)</p>
+        </details>
+      </div>
+
+      <!-- algebra cards -->
+      <div class="content-card" id="algebra">
+        <h2>Algebra · AS91261</h2>
+
+        <details class="flashcard">
+          <summary>What is the quadratic formula?</summary>
+          <p>x = (−b ± √(b² − 4ac)) / 2a</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What does it mean to factorise an expression?</summary>
+          <p>To write it as a product of its factors</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What are the two main ways to solve simultaneous equations?</summary>
+          <p>Substitution and elimination</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What is "the subject" of a formula?</summary>
+          <p>The letter that is by itself on one side of the equals sign</p>
+        </details>
+
+        <details class="flashcard">
+          <summary>What must you do to both sides when solving an equation?</summary>
+          <p>The same operation, to keep the equation balanced</p>
+        </details>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

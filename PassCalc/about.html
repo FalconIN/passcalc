@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="What PassCalc is, who it's for, and how to send feedback." />
+    <meta name="author" content="Kenan" />
+    <title>About Us · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="index.html#algebra">Algebra · AS91261</a>
+        <a href="index.html#calculus" class="active">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>About Us</h1>
+
+      <!-- about text -->
+      <div class="content-card">
+        <h2>What PassCalc is</h2>
+        <p>PassCalc is a free study site built for NCEA Level 2 Maths students, covering Algebra (AS91261) and Calculus (AS91262). It pulls together guides, practice questions, flash cards and real past exam papers for both standards in one place, so there's less time spent hunting for resources and more time spent actually revising.</p>
+
+        <h3>Who it's for</h3>
+        <p>Anyone sitting AS91261 or AS91262 who wants a quick way to check a method, drill practice questions, or grab past papers without digging through the NZQA website or old class handouts.</p>
+
+        <h3>Why it exists</h3>
+        <p>This site was built as a personal project by an NCEA student, for other NCEA students &mdash; the content is written the way I'd want it explained to me, not copied from a textbook.</p>
+
+        <h3>Feedback</h3>
+        <p>Found a mistake in a guide or answer, or want another standard added? Let a teacher or the site owner know so it can be fixed.</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

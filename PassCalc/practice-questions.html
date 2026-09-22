@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Practice questions with worked answers for NCEA Level 2 Algebra and Calculus." />
+    <meta name="author" content="Kenan" />
+    <title>Practice Questions · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="#algebra">Algebra · AS91261</a>
+        <a href="#calculus">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>Practice Questions</h1>
+
+      <!-- calculus questions -->
+      <div class="content-card" id="calculus">
+        <h2>Calculus · AS91262</h2>
+
+        <details class="question">
+          <summary>1. Differentiate y = 3x⁴ − 2x² + 5x − 7</summary>
+          <p>dy/dx = 12x³ − 4x + 5</p>
+        </details>
+
+        <details class="question">
+          <summary>2. Find the gradient of y = x³ − 4x at x = 2</summary>
+          <p>dy/dx = 3x² − 4, so at x = 2: gradient = 3(4) − 4 = 8</p>
+        </details>
+
+        <details class="question">
+          <summary>3. Find the equation of the tangent to y = x² − 3x + 2 at x = 1</summary>
+          <p>dy/dx = 2x − 3, so at x = 1 the gradient = −1. y(1) = 0, so the point is (1, 0). Tangent: y = −x + 1</p>
+        </details>
+
+        <details class="question">
+          <summary>4. Find the turning point of y = x² − 6x + 5</summary>
+          <p>dy/dx = 2x − 6 = 0, so x = 3. y(3) = 9 − 18 + 5 = −4. Turning point: (3, −4)</p>
+        </details>
+      </div>
+
+      <!-- algebra questions -->
+      <div class="content-card" id="algebra">
+        <h2>Algebra · AS91261</h2>
+
+        <details class="question">
+          <summary>1. Solve for x: 3x − 7 = 11</summary>
+          <p>3x = 18, so x = 6</p>
+        </details>
+
+        <details class="question">
+          <summary>2. Solve simultaneously: 2x + y = 7 and x − y = 2</summary>
+          <p>Adding the equations: 3x = 9, so x = 3. Substituting back: y = 1</p>
+        </details>
+
+        <details class="question">
+          <summary>3. Factorise: x² + 5x + 6</summary>
+          <p>(x + 2)(x + 3)</p>
+        </details>
+
+        <details class="question">
+          <summary>4. Solve: x² − 7x + 12 = 0</summary>
+          <p>(x − 3)(x − 4) = 0, so x = 3 or x = 4</p>
+        </details>
+
+        <details class="question">
+          <summary>5. Make x the subject of y = 2x + 3</summary>
+          <p>x = (y − 3) / 2</p>
+        </details>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

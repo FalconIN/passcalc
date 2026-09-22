@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Step-by-step study guides for NCEA Level 2 Algebra and Calculus." />
+    <meta name="author" content="Kenan" />
+    <title>Guides · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="#algebra">Algebra · AS91261</a>
+        <a href="#calculus">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>Study Guides</h1>
+
+      <!-- calculus guides -->
+      <div class="content-card" id="calculus">
+        <h2>Calculus · AS91262</h2>
+
+        <h3>Differentiation basics</h3>
+        <p>To differentiate a term like <em>axⁿ</em>, multiply by the power and then subtract 1 from the power. This gives you <em>anxⁿ⁻¹</em>. The derivative, written as dy/dx, tells you the gradient of the curve at any point.</p>
+
+        <h3>Turning points</h3>
+        <p>A turning point happens where the gradient is zero, so set dy/dx = 0 and solve for x. Substitute that x value back into the original equation to find the y-coordinate.</p>
+
+        <h3>Equation of a tangent</h3>
+        <p>Differentiate the function and substitute the x-value to find the gradient at that point. Then use y − y₁ = m(x − x₁) with the point and gradient to write the equation of the tangent line.</p>
+
+        <h3>Integration basics</h3>
+        <p>Integration is the reverse of differentiation. To integrate <em>axⁿ</em>, add 1 to the power and divide by the new power, then add a constant, <em>c</em>: axⁿ⁺¹ / (n+1) + c.</p>
+      </div>
+
+      <!-- algebra guides -->
+      <div class="content-card" id="algebra">
+        <h2>Algebra · AS91261</h2>
+
+        <h3>Solving linear equations</h3>
+        <p>Get all the x terms on one side and the numbers on the other. Whatever you do to one side of the equation, you must do to the other side too, so the equation stays balanced.</p>
+
+        <h3>Simultaneous equations</h3>
+        <p>When you have two equations with two unknowns, use substitution (rearrange one equation and substitute it into the other) or elimination (add or subtract the equations to remove one variable).</p>
+
+        <h3>Factorising and expanding</h3>
+        <p>Expanding means multiplying out brackets, e.g. (x+2)(x+3) = x² + 5x + 6. Factorising is the reverse — finding two numbers that multiply to give the constant and add to give the middle coefficient.</p>
+
+        <h3>Quadratic equations</h3>
+        <p>Try factorising first. If the quadratic won't factorise nicely, use the quadratic formula: x = (−b ± √(b² − 4ac)) / 2a, where the equation is in the form ax² + bx + c = 0.</p>
+
+        <h3>Rearranging formulae</h3>
+        <p>To change the subject of a formula, isolate the letter you want by undoing operations in reverse order — the same balancing idea as solving an equation.</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,489 @@
+:root {
+  --bg: #cff3fa;
+  --surface: #0f1f4d;
+  --surface-text: #ffffff;
+  --muted-text: #cfd6e8;
+  --accent: #4fc3ec;
+  --accent-text: #0f1f4d;
+  --detail-bg: #16295e;
+  --section-label: #9fb0d9;
+  --text-strong: #0f1f4d;
+  --shadow: rgba(15, 31, 77, 0.18);
+}
+
+[data-theme="dark"] {
+  --bg: #0a1220;
+  --surface: #16295e;
+  --surface-text: #f2f5fc;
+  --muted-text: #aab4d1;
+  --accent: #4fc3ec;
+  --accent-text: #0a1220;
+  --detail-bg: #1c2f66;
+  --section-label: #8fa2cf;
+  --text-strong: #f2f5fc;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  background-color: var(--bg);
+  transition: background-color 0.2s;
+}
+
+h1 {
+  background-color: var(--surface);
+  color: var(--surface-text);
+  font-weight: 700;
+  font-size: 23px;
+  text-align: center;
+  padding: 18px 20px;
+  border-radius: 10px;
+  width: 16%;
+  min-width: 220px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  margin: 40px auto 50px auto;
+}
+
+.card {
+  background-color: var(--surface);
+  color: var(--surface-text);
+  border-radius: 16px;
+  padding: 25px;
+  width: 500px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto 22px auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.card h2 {
+  margin: 0 0 4px 0;
+}
+
+.card p {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.grid button,
+.grid a {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Segoe UI", sans-serif;
+  text-decoration: none;
+  text-align: center;
+  display: block;
+}
+
+.sidebar {
+  background-color: var(--surface);
+  color: var(--surface-text);
+  width: 220px;
+  height: 100vh;
+  /* fixed instead of sticky - sticky let go partway down longer pages
+     since its box was only one screen tall (gap under "Settings") */
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", sans-serif;
+  transition: width 0.3s, padding 0.3s;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding: 20px 0;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.logo {
+  margin: 0;
+}
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.section-label {
+  color: var(--section-label);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.topic-list a {
+  color: var(--surface-text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.topic-list a.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.link {
+  color: var(--surface-text);
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+
+.bottom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bottom a {
+  color: var(--surface-text);
+  text-decoration: none;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--surface-text);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.burger {
+  background: none;
+  border: none;
+  color: var(--surface-text);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.burger-outside {
+  display: none;
+  background-color: var(--surface);
+  color: var(--surface-text);
+  border: none;
+  font-size: 22px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 30;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+.sidebar.collapsed + .burger-outside {
+  display: block;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  /* sidebar is fixed now so it's out of normal flow - this margin
+     leaves room for it so content doesn't sit underneath */
+  margin-left: 220px;
+  box-sizing: border-box;
+  transition: margin-left 0.3s;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* sidebar collapsed = width 0, so drop the page's margin too */
+.sidebar.collapsed ~ .page {
+  margin-left: 0;
+}
+
+/* Content pages (Guides, Practice Questions, Past Papers, Flash Cards) */
+
+.hint {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--text-strong);
+  margin: 0 0 20px 0;
+}
+
+.content-card {
+  background-color: var(--surface);
+  color: var(--surface-text);
+  border-radius: 16px;
+  padding: 25px 30px;
+  width: 600px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 22px auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.content-card h2 {
+  margin: 0 0 16px 0;
+}
+
+.content-card h3 {
+  color: var(--accent);
+  font-size: 15px;
+  margin: 18px 0 6px 0;
+}
+
+.content-card h3:first-of-type {
+  margin-top: 0;
+}
+
+.content-card p {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-text);
+}
+
+.content-card ul {
+  margin: 0 0 4px 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-text);
+}
+
+/* Past papers */
+
+.papers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paper-pill {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-radius: 999px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.paper-year {
+  font-weight: 700;
+  width: 60px;
+}
+
+.paper-name {
+  flex: 1;
+  font-weight: 600;
+  min-width: 140px;
+}
+
+.paper-download {
+  background-color: var(--surface);
+  color: var(--surface-text);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s;
+}
+
+.paper-download:hover {
+  opacity: 0.85;
+}
+
+/* Practice questions and flash cards */
+
+.question,
+.flashcard {
+  background-color: var(--detail-bg);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.question summary,
+.flashcard summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.question p,
+.flashcard p {
+  margin-top: 10px;
+  color: var(--muted-text);
+}
+
+/* Settings page */
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-row p {
+  margin: 2px 0 0 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.switch-track::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked + .switch-track {
+  background-color: var(--accent);
+}
+
+.switch input:checked + .switch-track::before {
+  transform: translateX(20px);
+}
+
+/* Responsive: narrow screens (phones / small tablets).
+   The sidebar behaves differently here: instead of starting open and
+   being pushed aside by ".collapsed" (the desktop pattern), it starts
+   closed by default (pure CSS, so there's no JS-triggered animation on
+   page load) and the burger opens it as an overlay via the ".open"
+   class - it sits on top of the page instead of pushing it sideways,
+   since there's no spare width to push into. */
+
+@media (max-width: 720px) {
+  .sidebar {
+    width: 0;
+    padding: 20px 0;
+  }
+
+  .sidebar ~ .page {
+    margin-left: 0;
+  }
+
+  .sidebar + .burger-outside {
+    display: block;
+  }
+
+  .sidebar.open {
+    width: 220px;
+    padding: 20px;
+    box-shadow: 4px 0 16px var(--shadow);
+  }
+
+  .sidebar.open ~ .page {
+    margin-left: 0;
+  }
+
+  .sidebar.open + .burger-outside {
+    display: none;
+  }
+
+  h1 {
+    width: auto;
+    min-width: 0;
+    font-size: 19px;
+    padding: 14px 18px;
+    margin: 70px 16px 30px 16px;
+  }
+
+  .page {
+    padding: 20px 16px 60px 16px;
+  }
+
+  .card,
+  .content-card {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paper-pill {
+    padding: 12px 16px;
+  }
+
+  .paper-year {
+    width: auto;
+    margin-right: 10px;
+  }
+}

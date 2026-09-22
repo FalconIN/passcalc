@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Appearance settings for PassCalc, including dark mode." />
+    <meta name="author" content="Kenan" />
+    <title>Settings · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="index.html#algebra">Algebra · AS91261</a>
+        <a href="index.html#calculus" class="active">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>Settings</h1>
+
+      <!-- dark mode toggle -->
+      <div class="content-card">
+        <h2>Appearance</h2>
+
+        <div class="setting-row">
+          <div>
+            <strong>Dark mode</strong>
+            <p>Easier on the eyes for late-night revision. Your choice is remembered on this device.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="darkModeSwitch" onchange="setDarkMode(this.checked)" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

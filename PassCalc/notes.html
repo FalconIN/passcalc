@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quick formula sheet for NCEA Level 2 Algebra and Calculus." />
+    <meta name="author" content="Kenan" />
+    <title>Notes · PassCalc</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("pc-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- sidebar nav, same on every page -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="burger" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="logo-link"><h2 class="logo">PassCalc</h2></a>
+      </div>
+
+      <p class="section-label">TOPICS</p>
+      <div class="topic-list">
+        <a href="#algebra">Algebra · AS91261</a>
+        <a href="#calculus" class="active">Calculus · AS91262</a>
+      </div>
+
+      <a href="index.html" class="link">Home</a>
+      <a href="notes.html" class="link">Notes</a>
+      <a href="about.html" class="link">About Us</a>
+
+      <div class="bottom">
+        <a href="settings.html">Settings</a>
+        <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <button class="burger-outside" onclick="toggleSidebar()">☰</button>
+
+    <div class="page">
+      <h1>Quick Notes</h1>
+      <p class="hint">A condensed formula sheet &mdash; for full explanations see the Guides page.</p>
+
+      <!-- calculus formulas -->
+      <div class="content-card" id="calculus">
+        <h2>Calculus · AS91262</h2>
+        <ul>
+          <li>Differentiate axⁿ &rarr; anxⁿ⁻¹</li>
+          <li>Integrate axⁿ &rarr; axⁿ⁺¹ / (n+1) + c</li>
+          <li>Turning point: solve dy/dx = 0</li>
+          <li>Tangent at a point: y &minus; y₁ = m(x &minus; x₁), where m is dy/dx at that point</li>
+          <li>dy/dx = gradient (rate of change) of the curve at a point</li>
+        </ul>
+      </div>
+
+      <!-- algebra formulas -->
+      <div class="content-card" id="algebra">
+        <h2>Algebra · AS91261</h2>
+        <ul>
+          <li>Quadratic formula: x = (&minus;b &plusmn; &radic;(b&sup2; &minus; 4ac)) / 2a</li>
+          <li>Simultaneous equations: substitution or elimination</li>
+          <li>Factorising x&sup2; + bx + c: find two numbers that multiply to c and add to b</li>
+          <li>Rearranging a formula: undo operations in reverse order, same as solving an equation</li>
+          <li>Whatever you do to one side of an equation, do to the other side too</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
